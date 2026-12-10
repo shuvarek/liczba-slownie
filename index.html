@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liczba słownie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Liczba słownie</h1>
+    <p class="subtitle">Zamiana liczb od -999&nbsp;999 do 999&nbsp;999 na polski zapis słowny.</p>
+
+    <form id="form" autocomplete="off">
+      <label for="number-input">Liczba</label>
+      <input
+        id="number-input"
+        type="number"
+        inputmode="numeric"
+        min="-999999"
+        max="999999"
+        step="1"
+        placeholder="np. 123456"
+        required
+      >
+    </form>
+
+    <section class="result" aria-live="polite">
+      <h2>Wynik</h2>
+      <p id="result" class="result-text">Wpisz liczbę, aby zobaczyć zapis słowny.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
