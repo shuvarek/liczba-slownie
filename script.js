@@ -78,7 +78,7 @@ if (typeof document !== 'undefined' && document.getElementById('number-input')) 
     const raw = input.value.trim();
     if (raw === '') {
       lastWords = '';
-      copyButton.hidden = true;
+      copyButton.disabled = true;
       result.textContent = defaultValue;
       result.classList.remove('error');
       return;
@@ -86,20 +86,20 @@ if (typeof document !== 'undefined' && document.getElementById('number-input')) 
     const value = Number(raw);
     if (!Number.isInteger(value)) {
       lastWords = '';
-      copyButton.hidden = true;
+      copyButton.disabled = true;
       result.textContent = 'Podaj liczbę całkowitą.';
       result.classList.add('error');
       return;
     }
     if (value < -999999 || value > 999999) {
       lastWords = '';
-      copyButton.hidden = true;
+      copyButton.disabled = true;
       result.textContent = 'Zakres obsługiwanych liczb to -999 999..999 999.';
       result.classList.add('error');
       return;
     }
     lastWords = numberToPolishWords(value);
-    copyButton.hidden = false;
+    copyButton.disabled = false;
     result.textContent = lastWords;
     result.classList.remove('error');
   }
