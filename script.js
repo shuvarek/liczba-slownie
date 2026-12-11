@@ -70,29 +70,57 @@ function numberToPolishWords(n) {
 if (typeof document !== 'undefined' && document.getElementById('number-input')) {
   const input = document.getElementById('number-input');
   const result = document.getElementById('result');
+  const copyButton = document.getElementById('copy-button');
   const defaultValue = result.textContent;
+  let lastWords = '';
 
   function updateResult() {
     const raw = input.value.trim();
     if (raw === '') {
+      lastWords = '';
+      copyButton.hidden = true;
       result.textContent = defaultValue;
       result.classList.remove('error');
       return;
     }
     const value = Number(raw);
     if (!Number.isInteger(value)) {
+      lastWords = '';
+      copyButton.hidden = true;
       result.textContent = 'Podaj liczbę całkowitą.';
       result.classList.add('error');
       return;
     }
     if (value < -999999 || value > 999999) {
+      lastWords = '';
+      copyButton.hidden = true;
       result.textContent = 'Zakres obsługiwanych liczb to -999 999..999 999.';
       result.classList.add('error');
       return;
     }
-    result.textContent = numberToPolishWords(value);
+    lastWords = numberToPolishWords(value);
+    copyButton.hidden = false;
+    result.textContent = lastWords;
     result.classList.remove('error');
   }
+
+  copyButton.addEventListener('click', async () => {
+    if (!lastWords) return;
+    try {
+      await navigator.clipboard.writeText(lastWords);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = lastWords;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      textarea.remove();
+    }
+    copyButton.textContent = 'Skopiowano ✓';
+    setTimeout(function () {
+      copyButton.textContent = 'Kopiuj';
+    }, 2000);
+  });
 
   input.addEventListener('input', updateResult);
 

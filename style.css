@@ -81,3 +81,20 @@ input:focus {
 .result-text.error {
   color: #c0392b;
 }
+
+#copy-button {
+  margin-top: 0.75rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  color: #764ba2;
+  background: #fff;
+  border: 1.5px solid #764ba2;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+#copy-button:hover {
+  background: #764ba2;
+  color: #fff;
+}
