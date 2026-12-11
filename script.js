@@ -33,37 +33,45 @@ function threeDigitWords(n) {
   return parts.join(' ');
 }
 
-function thousandForm(n) {
-  if (n === 1) return 'tysiąc';
-  const last = n % 10;
-  const lastTwo = n % 100;
+const SCALES = [
+  { value: 1000000000, singular: 'miliard', few: 'miliardy', many: 'miliardów' },
+  { value: 1000000, singular: 'milion', few: 'miliony', many: 'milionów' },
+  { value: 1000, singular: 'tysiąc', few: 'tysiące', many: 'tysięcy' }
+];
+
+function scaleForm(count, scale) {
+  if (count === 1) return scale.singular;
+  const last = count % 10;
+  const lastTwo = count % 100;
   if (last >= 2 && last <= 4 && !(lastTwo >= 12 && lastTwo <= 14)) {
-    return 'tysiące';
+    return scale.few;
   }
-  return 'tysięcy';
+  return scale.many;
 }
 
 function numberToPolishWords(n) {
   if (typeof n !== 'number' || !Number.isInteger(n)) {
     throw new TypeError('Oczekiwano liczby całkowitej');
   }
-  if (n < -999999 || n > 999999) {
-    throw new RangeError('Zakres obsługiwanych liczb to -999999..999999');
+  if (n < -999999999999 || n > 999999999999) {
+    throw new RangeError('Zakres obsługiwanych liczb to -999999999999..999999999999');
   }
   if (n === 0) return 'zero';
   const sign = n < 0 ? 'minus ' : '';
   n = Math.abs(n);
-  const thousands = Math.floor(n / 1000);
-  const rest = n % 1000;
   const parts = [];
-  if (thousands > 0) {
-    if (thousands === 1) {
-      parts.push('tysiąc');
-    } else {
-      parts.push(threeDigitWords(thousands) + ' ' + thousandForm(thousands));
+  for (const scale of SCALES) {
+    const count = Math.floor(n / scale.value);
+    if (count > 0) {
+      if (count === 1) {
+        parts.push(scale.singular);
+      } else {
+        parts.push(threeDigitWords(count) + ' ' + scaleForm(count, scale));
+      }
+      n %= scale.value;
     }
   }
-  if (rest > 0) parts.push(threeDigitWords(rest));
+  if (n > 0) parts.push(threeDigitWords(n));
   return sign + parts.join(' ');
 }
 
@@ -91,10 +99,10 @@ if (typeof document !== 'undefined' && document.getElementById('number-input')) 
       result.classList.add('error');
       return;
     }
-    if (value < -999999 || value > 999999) {
+    if (value < -999999999999 || value > 999999999999) {
       lastWords = '';
       copyButton.disabled = true;
-      result.textContent = 'Zakres obsługiwanych liczb to -999 999..999 999.';
+      result.textContent = 'Zakres obsługiwanych liczb to -999 999 999 999..999 999 999 999.';
       result.classList.add('error');
       return;
     }

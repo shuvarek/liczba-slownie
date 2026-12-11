@@ -43,12 +43,42 @@ const cases = [
   [111111, 'sto jedenaście tysięcy sto jedenaście'],
   [123456, 'sto dwadzieścia trzy tysiące czterysta pięćdziesiąt sześć'],
   [999999, 'dziewięćset dziewięćdziesiąt dziewięć tysięcy dziewięćset dziewięćdziesiąt dziewięć'],
+  [1000000, 'milion'],
+  [1000001, 'milion jeden'],
+  [2000000, 'dwa miliony'],
+  [2000002, 'dwa miliony dwa'],
+  [5000000, 'pięć milionów'],
+  [12000000, 'dwanaście milionów'],
+  [21000000, 'dwadzieścia jeden milionów'],
+  [22000000, 'dwadzieścia dwa miliony'],
+  [123456789, 'sto dwadzieścia trzy miliony czterysta pięćdziesiąt sześć tysięcy siedemset osiemdziesiąt dziewięć'],
+  [111111111, 'sto jedenaście milionów sto jedenaście tysięcy sto jedenaście'],
+  [999999999, 'dziewięćset dziewięćdziesiąt dziewięć milionów dziewięćset dziewięćdziesiąt dziewięć tysięcy dziewięćset dziewięćdziesiąt dziewięć'],
+  [1000000000, 'miliard'],
+  [1000000001, 'miliard jeden'],
+  [1001000000, 'miliard milion'],
+  [2000000000, 'dwa miliardy'],
+  [5000000000, 'pięć miliardów'],
+  [12000000000, 'dwanaście miliardów'],
+  [22000000000, 'dwadzieścia dwa miliardy'],
+  [1000001000, 'miliard tysiąc'],
+  [123456789012, 'sto dwadzieścia trzy miliardy czterysta pięćdziesiąt sześć milionów siedemset osiemdziesiąt dziewięć tysięcy dwanaście'],
+  [999999999999, 'dziewięćset dziewięćdziesiąt dziewięć miliardów dziewięćset dziewięćdziesiąt dziewięć milionów dziewięćset dziewięćdziesiąt dziewięć tysięcy dziewięćset dziewięćdziesiąt dziewięć'],
   [-1, 'minus jeden'],
   [-20, 'minus dwadzieścia'],
   [-1000, 'minus tysiąc'],
   [-12345, 'minus dwanaście tysięcy trzysta czterdzieści pięć'],
-  [-999999, 'minus dziewięćset dziewięćdziesiąt dziewięć tysięcy dziewięćset dziewięćdziesiąt dziewięć']
+  [-999999, 'minus dziewięćset dziewięćdziesiąt dziewięć tysięcy dziewięćset dziewięćdziesiąt dziewięć'],
+  [-2000000, 'minus dwa miliony'],
+  [-1000000000, 'minus miliard'],
+  [-999999999999, 'minus dziewięćset dziewięćdziesiąt dziewięć miliardów dziewięćset dziewięćdziesiąt dziewięć milionów dziewięćset dziewięćdziesiąt dziewięć tysięcy dziewięćset dziewięćdziesiąt dziewięć']
 ];
+
+[1000000000000, -1000000000000].forEach((input) => {
+  assert.throws(() => numberToPolishWords(input), RangeError, `Oczekiwano RangeError dla ${input}`);
+});
+assert.throws(() => numberToPolishWords('100'), TypeError, 'Oczekiwano TypeError dla stringa');
+console.log('Testy zakresu i typów zaliczone');
 
 let passed = 0;
 let failed = 0;
