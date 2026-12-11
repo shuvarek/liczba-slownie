@@ -1,6 +1,6 @@
 # Liczba słownie
 
-Prosta aplikacja przeglądarkowa zamieniająca liczby całkowite z zakresu **-999 999 .. 999 999** na polski zapis słowny z poprawną odmianą (tysiąc / tysiące / tysięcy).
+Prosta aplikacja przeglądarkowa zamieniająca liczby całkowite z zakresu **-999 999 999 999 .. 999 999 999 999** na polski zapis słowny z poprawną odmianą (tysiąc / tysiące / tysięcy, milion / miliony / milionów, miliard / miliardy / miliardów).
 
 ## Uruchomienie
 
@@ -10,7 +10,7 @@ Otwórz `index.html` w przeglądarce — nie wymaga serwera ani zależności.
 
 - Formularz z podglądem wyniku na żywo (aktualizacja przy wpisywaniu)
 - Obsługa liczb dodatnich, ujemnych i zera
-- Poprawna odmiana: 1 tysiąc, 2 tysiące, 5 tysięcy, 12 tysięcy, 22 tysiące, 25 tysięcy…
+- Poprawna odmiana: 1 tysiąc, 2 tysiące, 5 tysięcy, 12 tysięcy, 22 tysiące, 25 tysięcy… (analogicznie miliony i miliardy)
 - Walidacja zakresu i liczb całkowitych
 
 ## Testy
@@ -21,7 +21,7 @@ Wymagany Node.js:
 node test.js
 ```
 
-Uruchamia 46 przypadków testowych i zwraca kod błędu w razie niepowodzenia.
+Uruchamia 70 przypadków testowych oraz asercje zakresu i typów, zwraca kod błędu w razie niepowodzenia.
 
 ## Struktura
 
